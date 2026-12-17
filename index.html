@@ -27,7 +27,13 @@
       <!-- ===== شعار اشتري عقار ===== -->
       <a href="index.html"><img src="images/logo.svg" alt="اشتري عقار" class="logo-img"></a>
 
-      <nav class="nav">
+      <!-- ===== للموبايل فقط: شعار البنك + زر القائمة ===== -->
+      <div class="mobile-bar">
+        <a href="auctions.html?type=bank" class="m-bank"><img src="images/bank-logo.png" alt="البنك العقاري المصري العربي"></a>
+        <button class="menu-btn" onclick="toggleNav(event)" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+
+      <nav class="nav" id="mainNav">
         <!-- ===== شعار البنك على يمين زر المزادات ===== -->
         <a href="auctions.html?type=bank" class="nav-bank">
           <img src="images/bank-logo.png" alt="البنك العقاري المصري العربي">

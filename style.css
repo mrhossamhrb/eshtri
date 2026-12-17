@@ -240,3 +240,105 @@ a { color: inherit; text-decoration: none; }
 
 /* ====== شعار البنك بجانب زر المزادات ====== */
 .nav-bank img { height: 44px; width: auto; display: block; border-radius: 4px; }
+
+/* =========================================================
+   الموبايل والتابلت (Responsive)
+   ========================================================= */
+.mobile-bar, .filter-toggle { display: none; }
+
+/* ---------- التابلت (أقل من 1200px) ---------- */
+@media (max-width: 1200px) {
+  .container { width: 94%; }
+  .nav { gap: 16px; font-size: 13px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .trust .container { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- الموبايل (أقل من 992px) ---------- */
+@media (max-width: 992px) {
+  body { font-size: 14px; }
+
+  /* الهيدر: اللوجو + شعار البنك + زر القائمة */
+  .main-header .container { flex-wrap: wrap; padding: 10px 0; }
+  .logo-img { height: 40px; }
+  .mobile-bar { display: flex; align-items: center; gap: 12px; }
+  .m-bank img { height: 38px; display: block; border-radius: 4px; }
+  .menu-btn {
+    width: 42px; height: 42px; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer;
+  }
+  .menu-btn span { width: 20px; height: 2px; background: var(--navy); border-radius: 2px; transition: .25s; }
+  .menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn.active span:nth-child(2) { opacity: 0; }
+  .menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* القائمة تنزل تحت الهيدر */
+  .nav {
+    display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0;
+    border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px; font-size: 15px;
+  }
+  .nav.open { display: flex; }
+  .nav > a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .nav .nav-bank { display: none; }           /* ظاهر بالفعل في الشريط العلوي */
+  .nav .phone { align-self: flex-start; margin-top: 12px; border-bottom: 1px solid var(--orange); }
+
+  /* زر المزادات وقائمته داخل قائمة الموبايل */
+  .dropdown { margin: 8px 0; }
+  .btn-auction { width: 100%; justify-content: center; padding: 12px; }
+  .dropdown-menu { position: static; width: 100%; box-shadow: none; display: none; opacity: 1; visibility: visible; transform: none; margin-top: 6px; }
+  .dropdown.open .dropdown-menu { display: block; }
+
+  /* صفحة من نحن: الصورة فوق والنص تحتها */
+  .about { padding: 16px 0 40px; }
+  .about .container { min-height: 0; }
+  .about-img { width: 100%; height: 230px; border-radius: 8px; object-position: center; }
+  .about-card { position: static; top: auto; width: 100%; padding: 20px 16px; margin-top: 14px; border-radius: 8px; }
+  .about-card h1 { font-size: 24px; }
+  .side-tab { top: auto; bottom: 90px; left: 0; border-radius: 0 4px 4px 0; padding: 10px 5px; font-size: 12px; }
+
+  /* واجهة المزادات */
+  .hero { padding: 24px 0; }
+  .hero h1 { font-size: 22px; }
+  .hero .sub { font-size: 13.5px; }
+  .hero-search { flex-direction: column; }
+  .hero-search .field { border-left: none; border-bottom: 1px solid var(--line); }
+  .hero-search button { padding: 13px; justify-content: center; }
+  .stats { grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
+  .stat { padding: 12px; gap: 8px; }
+  .stat .s-ico { width: 34px; height: 34px; }
+  .stat b { font-size: 17px; }
+  .stat small { font-size: 11px; }
+  .type-tabs a { padding: 12px 14px; font-size: 13px; }
+
+  /* الفلاتر تختفي وتظهر بزر */
+  .search-layout { grid-template-columns: 1fr; gap: 14px; padding-top: 16px; }
+  .filter-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    background: #fff; border: 1px solid var(--navy); color: var(--navy); border-radius: 8px;
+    padding: 11px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .filters { display: none; position: static; }
+  .filters.show { display: block; }
+
+  .results-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .results-bar select { width: 100%; }
+  .cards { grid-template-columns: 1fr; gap: 16px; }
+  .pagination a { min-width: 34px; height: 34px; font-size: 13px; padding: 0 8px; }
+
+  .trust .container { grid-template-columns: 1fr; gap: 16px; }
+
+  /* الفوتر تحت بعض */
+  .footer { padding: 32px 0 18px; }
+  .footer .cols { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer .cols > div:first-child { grid-column: 1 / -1; }
+  .footer .f-logo img[src*="bank-logo"] { height: 44px; }
+  .footer .copy { flex-direction: column; gap: 6px; text-align: center; }
+}
+
+/* ---------- الشاشات الصغيرة جدًا (أقل من 400px) ---------- */
+@media (max-width: 400px) {
+  .logo-img { height: 34px; }
+  .m-bank img { height: 32px; }
+  .footer .cols { grid-template-columns: 1fr; }
+}

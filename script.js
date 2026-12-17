@@ -56,3 +56,12 @@ document.addEventListener('click', function (e) {
   var d = document.getElementById('auctionDropdown');
   if (d && !d.contains(e.target)) d.classList.remove('open');
 });
+
+/* =========================================================
+   3) قائمة الموبايل (زر ☰)
+   ========================================================= */
+function toggleNav(e) {
+  e.stopPropagation();
+  document.getElementById('mainNav').classList.toggle('open');
+  document.querySelector('.menu-btn').classList.toggle('active');
+}

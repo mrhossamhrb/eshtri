@@ -22,7 +22,13 @@
       <!-- ===== شعار اشتري عقار ===== -->
       <a href="index.html"><img src="images/logo.svg" alt="اشتري عقار" class="logo-img"></a>
 
-      <nav class="nav">
+      <!-- ===== للموبايل فقط: شعار البنك + زر القائمة ===== -->
+      <div class="mobile-bar">
+        <a href="auctions.html?type=bank" class="m-bank"><img src="images/bank-logo.png" alt="البنك العقاري المصري العربي"></a>
+        <button class="menu-btn" onclick="toggleNav(event)" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+
+      <nav class="nav" id="mainNav">
         <!-- ===== شعار البنك على يمين زر المزادات ===== -->
         <a href="auctions.html?type=bank" class="nav-bank">
           <img src="images/bank-logo.png" alt="البنك العقاري المصري العربي">
@@ -91,6 +97,7 @@
   <div class="container">
     <div class="search-layout">
       <!-- ===== الفلاتر ===== -->
+      <button class="filter-toggle" onclick="document.querySelector('.filters').classList.toggle('show')"><svg class="i sm"><use href="#i-filter"></use></svg> تصفية النتائج</button>
       <aside class="filters">
         <h3><span><svg class="i sm"><use href="#i-filter"></use></svg> تصفية النتائج</span><a href="auctions.html">مسح الكل</a></h3>
 
