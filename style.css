@@ -349,3 +349,23 @@ a { color: inherit; text-decoration: none; }
   font-size: 18px;     /* أكبر من باقي الكلام (14px) */
   font-weight: 800;
 }
+
+/* =========================================================
+   تقريب شعار البنك من شعار اشتري عقار + تكبير شعار البنك
+   ========================================================= */
+/* الكمبيوتر: نرص العناصر من اليمين بدل ما نوزعها على الأطراف */
+.main-header .container { justify-content: flex-start; gap: 22px; }
+.nav { flex: 1; }
+.nav .phone { margin-right: auto; }            /* رقم التليفون يفضل على أقصى الشمال */
+.nav-bank img { height: 52px; }                 /* كان 44px */
+
+/* الموبايل: شعار البنك جنب شعار اشتري، وزر القائمة على الشمال */
+@media (max-width: 992px) {
+  .main-header .container { gap: 12px; }
+  .mobile-bar { flex: 1; }
+  .menu-btn { margin-right: auto; }
+  .m-bank img { height: 44px; }                 /* كان 38px */
+}
+@media (max-width: 400px) {
+  .m-bank img { height: 38px; }
+}
