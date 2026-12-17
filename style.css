@@ -342,3 +342,10 @@ a { color: inherit; text-decoration: none; }
   .m-bank img { height: 32px; }
   .footer .cols { grid-template-columns: 1fr; }
 }
+
+/* ====== جملة التعاون مع البنك ====== */
+.bank-name {
+  color: #00A4E5;      /* اللبني الخاص بشعار البنك */
+  font-size: 18px;     /* أكبر من باقي الكلام (14px) */
+  font-weight: 800;
+}
