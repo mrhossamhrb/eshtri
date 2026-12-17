@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>موقع اشتري عقار | من نحن</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="promo-bar" id="promo">
+    <span class="close-x" onclick="document.getElementById('promo').remove()">✕</span>
+    ابحث بين 9000 وحدة
+  </div>
+
+  <div class="top-links">
+    <div class="container">
+      <a href="index.html" class="active">حول</a>
+      <a href="#">دخول / تسجيل</a>
+      <a href="#">اتصل بنا</a>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container">
+      <!-- ===== شعار اشتري عقار ===== -->
+      <a href="index.html"><img src="images/logo.svg" alt="اشتري عقار" class="logo-img"></a>
+
+      <nav class="nav">
+        <!-- ===== شعار البنك على يمين زر المزادات ===== -->
+        <a href="auctions.html?type=bank" class="nav-bank">
+          <img src="images/bank-logo.png" alt="البنك العقاري المصري العربي">
+        </a>
+
+        <!-- ===== زر المزادات (يمين عقارات للبيع) ===== -->
+        <div class="dropdown" id="auctionDropdown">
+          <button class="btn-auction" onclick="toggleMenu(event)">
+            <span class="live-dot"></span> مزادات <svg class="i sm chev"><use href="#i-chevron"></use></svg>
+          </button>
+          <ul class="dropdown-menu">
+            <li class="menu-head">اختر فئة المزاد</li>
+            <li><a href="auctions.html?type=residential"><span class="m-ico"><svg class="i "><use href="#i-home"></use></svg></span><span><b>سكني</b><small>شقق، دوبلكس، تاون هاوس</small></span></a></li>
+            <li><a href="auctions.html?type=commercial"><span class="m-ico"><svg class="i "><use href="#i-building"></use></svg></span><span><b>تجاري</b><small>محلات، مكاتب، مخازن</small></span></a></li>
+            <li><a href="auctions.html?type=luxury"><span class="m-ico"><svg class="i "><use href="#i-gem"></use></svg></span><span><b>فاخر</b><small>فيلات وبنتهاوس مميزة</small></span></a></li>
+            <li><a href="auctions.html?type=land"><span class="m-ico"><svg class="i "><use href="#i-land"></use></svg></span><span><b>أرض</b><small>أراضٍ سكنية وزراعية واستثمارية</small></span></a></li>
+            <li><a href="auctions.html?type=bank"><span class="m-ico"><svg class="i "><use href="#i-bank"></use></svg></span><span><b>مملوكة للبنك</b><small>أصول مستردة بإجراءات موثقة</small></span></a></li>
+            <li><a href="auctions.html?type=foreclosed"><span class="m-ico"><svg class="i "><use href="#i-scale"></use></svg></span><span><b>مصادرة</b><small>عقارات بموجب أحكام قضائية</small></span></a></li>
+            <li><a href="auctions.html?type=other"><span class="m-ico"><svg class="i "><use href="#i-grid"></use></svg></span><span><b>أخرى</b><small>شاليهات، مصانع، وحدات متنوعة</small></span></a></li>
+          </ul>
+        </div>
+
+        <a href="#">عقارات للبيع</a>
+        <a href="#">اكتشف <svg class="i sm"><use href="#i-chevron"></use></svg></a>
+        <a href="#">عروض</a>
+        <a href="#">طلب خاص</a>
+        <a href="#" class="bank"><svg class="i "><use href="#i-calc"></use></svg> تمويل البنك</a>
+        <a href="#"><svg class="i sm"><use href="#i-globe"></use></svg> مصر <svg class="i sm"><use href="#i-chevron"></use></svg></a>
+        <a href="#">English</a>
+        <a href="tel:16407" class="phone"><svg class="i sm"><use href="#i-phone"></use></svg> 16407</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="about">
+    <div class="container">
+      <img class="about-img" src="images/building.jpg" alt="مبنى اشتري عقار">
+      <div class="about-card">
+        <h1>ماذا نقدم؟</h1>
+        <p>نؤمن في اشتري عقار أن عملية شراء العقار معقدة وتنقصها التكنولوجيا المناسبة.</p>
+        <p>لذلك صممنا أول منصة رقمية لشراء العقارات الأولية في الشرق الأوسط. منصة تجارة إلكترونية مخصصة لخلق مساحة تجمع المشترين والمطورين العقاريين.</p>
+        <p>نضمن في اشتري عقار شفافية كل ما يتعلق بالعقار وجعل عملية الشراء أسهل في جميع الجوانب.</p>
+        <p>نسعى لتقديم أفضل تجربة لمستخدمينا من خلال جمع البيانات. استخدام التكنولوجيا لإيجاد أفضل حلول، وروبوت يعمل بالذكاء الاصطناعي لمساعدة المستخدمين في استفساراتهم وطلباتهم.</p>
+        <p>قمنا بالتعاون مع البنك الأهلي المصري وفوري باي لنوفر لمستخدمين اشتري عقار أكثر وسائل الدفع أمانًا. شراء العقار المناسب أكثر بساطة مع اشتري عقار.</p>
+      </div>
+    </div>
+  </section>
+
+  <a href="#" class="side-tab">الإعلانات</a>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <div class="f-logo"><img src="images/logo.svg" alt="اشتري عقار"><span class="f-sep"></span><img src="images/bank-logo.png" alt="البنك العقاري المصري العربي"></div>
+          <p>أول منصة رقمية لشراء العقارات الأولية في الشرق الأوسط، تجمع المشترين والمطورين العقاريين في مساحة واحدة آمنة وشفافة.</p>
+        </div>
+        <div>
+          <h4>المزادات</h4>
+          <ul>
+            <li><a href="auctions.html?type=residential">سكني</a></li>
+            <li><a href="auctions.html?type=commercial">تجاري</a></li>
+            <li><a href="auctions.html?type=bank">مملوكة للبنك</a></li>
+            <li><a href="auctions.html?type=land">أراضي</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>روابط</h4>
+          <ul>
+            <li><a href="index.html">من نحن</a></li>
+            <li><a href="#">تمويل البنك</a></li>
+            <li><a href="#">الشروط والأحكام</a></li>
+            <li><a href="#">سياسة الخصوصية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><svg class="i sm"><use href="#i-phone"></use></svg> 16407</li>
+            <li><svg class="i sm"><use href="#i-mail"></use></svg> info@eshtriaqar.com.eg</li>
+            <li><svg class="i sm"><use href="#i-pin"></use></svg> القاهرة، مصر</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© 2026 اشتري عقار. جميع الحقوق محفوظة.</span>
+        <span>منصة مرخصة · مدفوعات آمنة</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

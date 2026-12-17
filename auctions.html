@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مزادات العقارات | اشتري عقار</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-links">
+    <div class="container">
+      <a href="index.html">حول</a>
+      <a href="#">دخول / تسجيل</a>
+      <a href="#">اتصل بنا</a>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container">
+      <!-- ===== شعار اشتري عقار ===== -->
+      <a href="index.html"><img src="images/logo.svg" alt="اشتري عقار" class="logo-img"></a>
+
+      <nav class="nav">
+        <!-- ===== شعار البنك على يمين زر المزادات ===== -->
+        <a href="auctions.html?type=bank" class="nav-bank">
+          <img src="images/bank-logo.png" alt="البنك العقاري المصري العربي">
+        </a>
+
+        <!-- ===== زر المزادات (يمين عقارات للبيع) ===== -->
+        <div class="dropdown" id="auctionDropdown">
+          <button class="btn-auction" onclick="toggleMenu(event)">
+            <span class="live-dot"></span> مزادات <svg class="i sm chev"><use href="#i-chevron"></use></svg>
+          </button>
+          <ul class="dropdown-menu">
+            <li class="menu-head">اختر فئة المزاد</li>
+            <li><a href="auctions.html?type=residential"><span class="m-ico"><svg class="i "><use href="#i-home"></use></svg></span><span><b>سكني</b><small>شقق، دوبلكس، تاون هاوس</small></span></a></li>
+            <li><a href="auctions.html?type=commercial"><span class="m-ico"><svg class="i "><use href="#i-building"></use></svg></span><span><b>تجاري</b><small>محلات، مكاتب، مخازن</small></span></a></li>
+            <li><a href="auctions.html?type=luxury"><span class="m-ico"><svg class="i "><use href="#i-gem"></use></svg></span><span><b>فاخر</b><small>فيلات وبنتهاوس مميزة</small></span></a></li>
+            <li><a href="auctions.html?type=land"><span class="m-ico"><svg class="i "><use href="#i-land"></use></svg></span><span><b>أرض</b><small>أراضٍ سكنية وزراعية واستثمارية</small></span></a></li>
+            <li><a href="auctions.html?type=bank"><span class="m-ico"><svg class="i "><use href="#i-bank"></use></svg></span><span><b>مملوكة للبنك</b><small>أصول مستردة بإجراءات موثقة</small></span></a></li>
+            <li><a href="auctions.html?type=foreclosed"><span class="m-ico"><svg class="i "><use href="#i-scale"></use></svg></span><span><b>مصادرة</b><small>عقارات بموجب أحكام قضائية</small></span></a></li>
+            <li><a href="auctions.html?type=other"><span class="m-ico"><svg class="i "><use href="#i-grid"></use></svg></span><span><b>أخرى</b><small>شاليهات، مصانع، وحدات متنوعة</small></span></a></li>
+          </ul>
+        </div>
+
+        <a href="#">عقارات للبيع</a>
+        <a href="#">اكتشف <svg class="i sm"><use href="#i-chevron"></use></svg></a>
+        <a href="#">عروض</a>
+        <a href="#">طلب خاص</a>
+        <a href="#" class="bank"><svg class="i "><use href="#i-calc"></use></svg> تمويل البنك</a>
+        <a href="#"><svg class="i sm"><use href="#i-globe"></use></svg> مصر <svg class="i sm"><use href="#i-chevron"></use></svg></a>
+        <a href="#">English</a>
+        <a href="tel:16407" class="phone"><svg class="i sm"><use href="#i-phone"></use></svg> 16407</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== الواجهة ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb">الرئيسية / مزادات / <span id="crumb">جميع الفئات</span></div>
+      <h1 id="pageTitle">مزادات العقارات</h1>
+      <p class="sub" id="pageSub">مزادات إلكترونية موثقة وشفافة على عقارات مختارة، مع إمكانية التمويل البنكي.</p>
+
+      <div class="hero-search">
+        <div class="field"><svg class="i "><use href="#i-search"></use></svg><input type="text" id="keyword" placeholder="ابحث باسم المشروع أو المنطقة"></div>
+        <div class="field"><svg class="i "><use href="#i-pin"></use></svg>
+          <select id="city">
+            <option value="">كل المدن</option>
+            <option>القاهرة الجديدة</option><option>الشيخ زايد</option><option>المعادي</option>
+            <option>العاصمة الإدارية</option><option>الساحل الشمالي</option><option>الإسكندرية</option><option>الغردقة</option>
+          </select>
+        </div>
+        <button onclick="render()"><svg class="i sm"><use href="#i-search"></use></svg> بحث</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="s-ico"><svg class="i lg"><use href="#i-gavel"></use></svg></span><div><b id="stActive">0</b><small>مزاد نشط</small></div></div>
+        <div class="stat"><span class="s-ico"><svg class="i lg"><use href="#i-trend"></use></svg></span><div><b id="stValue">0</b><small>إجمالي قيمة الأصول (مليون ج.م)</small></div></div>
+        <div class="stat"><span class="s-ico"><svg class="i lg"><use href="#i-users"></use></svg></span><div><b>2,340</b><small>مزايد مسجل وموثق</small></div></div>
+        <div class="stat"><span class="s-ico"><svg class="i lg"><use href="#i-shield"></use></svg></span><div><b>100%</b><small>معاملات موثقة وآمنة</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== تبويبات الفئات ===== -->
+  <div class="type-bar"><div class="container"><nav class="type-tabs" id="typeTabs"></nav></div></div>
+
+  <div class="container">
+    <div class="search-layout">
+      <!-- ===== الفلاتر ===== -->
+      <aside class="filters">
+        <h3><span><svg class="i sm"><use href="#i-filter"></use></svg> تصفية النتائج</span><a href="auctions.html">مسح الكل</a></h3>
+
+        <div class="f-group">
+          <h5>نوع المزاد</h5>
+          <label><input type="radio" name="atype" checked> الكل</label>
+          <label><input type="radio" name="atype"> مزاد إلكتروني</label>
+          <label><input type="radio" name="atype"> قدّم عرضك</label>
+        </div>
+        <div class="f-group">
+          <h5>نوع المعاملة</h5>
+          <select><option>الكل</option><option>إعادة بيع</option><option>بيع أولي</option><option>إيجار</option></select>
+        </div>
+        <div class="f-group">
+          <h5>سعر البداية (ج.م)</h5>
+          <div class="price-row">
+            <select><option>من</option><option>500,000</option><option>1,000,000</option><option>5,000,000</option></select>
+            <select><option>إلى</option><option>2,000,000</option><option>10,000,000</option><option>25,000,000</option></select>
+          </div>
+        </div>
+        <div class="f-group">
+          <h5>عدد الغرف</h5>
+          <select><option>أي عدد</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option></select>
+        </div>
+        <div class="f-group">
+          <h5>طريقة السداد</h5>
+          <label><input type="checkbox" id="onlyFin"> تمويل بنكي متاح</label>
+          <label><input type="checkbox"> نقدًا فقط</label>
+          <label><input type="checkbox"> نقدًا وتقسيط</label>
+        </div>
+        <div class="f-group">
+          <h5>حالة المزاد</h5>
+          <label><input type="checkbox"> بدون سعر احتياطي</label>
+          <label><input type="checkbox"> سعر احتياطي مخفّض</label>
+          <label><input type="checkbox"> مزادات قادمة</label>
+          <label><input type="checkbox"> إعادة طرح</label>
+        </div>
+        <div class="f-group">
+          <h5>تاريخ انتهاء المزايدة</h5>
+          <input type="date">
+        </div>
+        <div class="apply"><button class="btn-primary" onclick="render()">تطبيق</button></div>
+      </aside>
+
+      <!-- ===== النتائج ===== -->
+      <main>
+        <div class="results-bar">
+          <h2 id="resTitle">جميع المزادات <small>(<span id="count">0</span> نتيجة)</small></h2>
+          <select id="sort" onchange="render()">
+            <option value="best">الأنسب</option>
+            <option value="end">الأقرب انتهاءً</option>
+            <option value="low">السعر: الأقل أولًا</option>
+            <option value="high">السعر: الأعلى أولًا</option>
+            <option value="area">المساحة: الأكبر أولًا</option>
+          </select>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="pagination"><a href="#">السابق</a><a href="#" class="active">1</a><a href="#">2</a><a href="#">3</a><a href="#">التالي</a></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== شريط الثقة ===== -->
+  <section class="trust">
+    <div class="container">
+      <div class="t-item"><span class="t-ico"><svg class="i lg"><use href="#i-shield"></use></svg></span><div><b>أصول موثقة</b><small>مراجعة قانونية كاملة لكل عقار قبل طرحه</small></div></div>
+      <div class="t-item"><span class="t-ico"><svg class="i lg"><use href="#i-bank"></use></svg></span><div><b>تمويل بنكي</b><small>إمكانية تمويل العقار الفائز عبر البنك الشريك</small></div></div>
+      <div class="t-item"><span class="t-ico"><svg class="i lg"><use href="#i-card"></use></svg></span><div><b>مدفوعات آمنة</b><small>تأمين وسداد إلكتروني عبر قنوات معتمدة</small></div></div>
+      <div class="t-item"><span class="t-ico"><svg class="i lg"><use href="#i-clock"></use></svg></span><div><b>مزايدة لحظية</b><small>متابعة الأسعار والوقت المتبقي بشكل مباشر</small></div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <div class="f-logo"><img src="images/logo.svg" alt="اشتري عقار"><span class="f-sep"></span><img src="images/bank-logo.png" alt="البنك العقاري المصري العربي"></div>
+          <p>أول منصة رقمية لشراء العقارات الأولية في الشرق الأوسط، تجمع المشترين والمطورين العقاريين في مساحة واحدة آمنة وشفافة.</p>
+        </div>
+        <div>
+          <h4>المزادات</h4>
+          <ul>
+            <li><a href="auctions.html?type=residential">سكني</a></li>
+            <li><a href="auctions.html?type=commercial">تجاري</a></li>
+            <li><a href="auctions.html?type=bank">مملوكة للبنك</a></li>
+            <li><a href="auctions.html?type=land">أراضي</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>روابط</h4>
+          <ul>
+            <li><a href="index.html">من نحن</a></li>
+            <li><a href="#">تمويل البنك</a></li>
+            <li><a href="#">الشروط والأحكام</a></li>
+            <li><a href="#">سياسة الخصوصية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><svg class="i sm"><use href="#i-phone"></use></svg> 16407</li>
+            <li><svg class="i sm"><use href="#i-mail"></use></svg> info@eshtriaqar.com.eg</li>
+            <li><svg class="i sm"><use href="#i-pin"></use></svg> القاهرة، مصر</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© 2026 اشتري عقار. جميع الحقوق محفوظة.</span>
+        <span>منصة مرخصة · مدفوعات آمنة</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="auctions.js"></script>
+</body>
+</html>
